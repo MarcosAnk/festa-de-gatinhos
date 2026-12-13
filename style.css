@@ -1,0 +1,77 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #111;
+}
+
+body.festa-ativa {
+  animation: fundoPiscando 0.4s infinite alternate;
+}
+
+@keyframes fundoPiscando {
+  0%   { background-color: #ff0055; }
+  25%  { background-color: #00e5ff; }
+  50%  { background-color: #ffee00; }
+  75%  { background-color: #aa00ff; }
+  100% { background-color: #00ff66; }
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#btn-iniciar {
+  padding: 16px 32px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background: #00ff66;
+  color: #000;
+}
+
+#palco {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+}
+
+.bichinho {
+  width: 150px;
+  height: auto;
+  user-select: none;
+}
+
+#credito {
+  position: fixed;
+  bottom: 12px;
+  right: 16px;
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 6px 12px;
+  border-radius: 6px;
+  z-index: 5;
+}
