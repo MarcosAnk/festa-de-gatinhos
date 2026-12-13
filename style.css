@@ -4,25 +4,11 @@
   box-sizing: border-box;
 }
 
-body {
-  height: 100vh;
+body, html {
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #111;
-}
-
-body.festa-ativa {
-  animation: fundoPiscando 0.4s infinite alternate;
-}
-
-@keyframes fundoPiscando {
-  0%   { background-color: #ff0055; }
-  25%  { background-color: #00e5ff; }
-  50%  { background-color: #ffee00; }
-  75%  { background-color: #aa00ff; }
-  100% { background-color: #00ff66; }
+  background-color: #000;
 }
 
 #overlay {
@@ -32,46 +18,88 @@ body.festa-ativa {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 10;
+  z-index: 20;
 }
 
 #btn-iniciar {
-  padding: 16px 32px;
-  font-size: 1.2rem;
+  padding: 12px 28px;
+  font-family: sans-serif;
+  font-size: 1.1rem;
   font-weight: bold;
   cursor: pointer;
   border: none;
-  border-radius: 8px;
-  background: #00ff66;
-  color: #000;
+  border-radius: 6px;
+  background: #9b59b6;
+  color: #111;
 }
 
-#palco {
+#moldura {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  border: 14px solid #00ff66;
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 20px;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
 }
 
-.bichinho {
-  width: 150px;
+body.festa-ativa #moldura {
+  animation: fundoPiscando 0.35s infinite alternate, bordaPiscando 0.5s infinite alternate;
+}
+
+@keyframes fundoPiscando {
+  0%   { background-color: #4169e1; }
+  20%  { background-color: #b03080; }
+  40%  { background-color: #002080; }
+  60%  { background-color: #d4d440; }
+  80%  { background-color: #80e080; }
+  100% { background-color: #c020c0; }
+}
+
+@keyframes bordaPiscando {
+  0%   { border-color: #00ff66; }
+  33%  { border-color: #ffaa00; }
+  66%  { border-color: #00ffff; }
+  100% { border-color: #ff0055; }
+}
+
+#bichinho-principal {
+  width: 280px;
+  max-width: 65vw;
   height: auto;
+  z-index: 5;
+  pointer-events: none;
   user-select: none;
+}
+
+.bichinho-voando {
+  position: absolute;
+  left: -200px;
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+  animation-name: atravessarTela;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes atravessarTela {
+  from { transform: translateX(0) rotate(0deg); }
+  to   { transform: translateX(calc(100vw + 400px)) rotate(360deg); }
 }
 
 #credito {
   position: fixed;
-  bottom: 12px;
-  right: 16px;
+  bottom: 20px;
+  right: 22px;
   font-family: sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: bold;
   color: #fff;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.55);
+  padding: 5px 10px;
   border-radius: 6px;
-  z-index: 5;
+  z-index: 10;
 }
